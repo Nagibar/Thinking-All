@@ -3,16 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мой сайт</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Практическая работа №2 — вариант 16</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #1f2933;
+            --muted: #52606d;
+            --line: #d9e2ec;
+            --accent: #0b7285;
+            --accent-light: #e3fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            color: var(--ink);
+            background: #f7f9fb;
+        }
+
+        main {
+            width: min(1040px, calc(100% - 32px));
+            margin: 32px auto;
+            padding: 32px;
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+        }
+
+        h1,
+        h2,
+        h3 {
+            line-height: 1.25;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: var(--accent);
+        }
+
+        h2 {
+            margin-top: 32px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--accent-light);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+
+        th,
+        td {
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            text-align: left;
+        }
+
+        th {
+            background: var(--accent-light);
+        }
+
+        .note {
+            padding: 14px 16px;
+            border-left: 4px solid var(--accent);
+            background: var(--accent-light);
+            border-radius: 8px;
+        }
+
+        .formula {
+            overflow-x: auto;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            font-family: "Times New Roman", Times, serif;
+            font-size: 1.08rem;
+        }
+
+        .scheme {
+            display: block;
+            width: min(100%, 820px);
+            margin: 12px auto 20px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: #fff;
+        }
+
+        .answer {
+            font-weight: 700;
+            color: #0f5132;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <h1>Мой сайт</h1>
-    </header>
     <main>
-        <p>Привет, мир!</p>
+        <h1>Практическая работа № 2</h1>
+        <h2>Расчётные схемы балок и определение реакций опор — вариант 16</h2>
+
+        <section>
+            <h2>1. Анализ задания</h2>
+            <p>
+                Требуется рассмотреть горизонтальную двухопорную балку, заменить заданные нагрузки
+                расчётными эквивалентами, составить уравнения равновесия, найти реакции опор и определить,
+                какая опора нагружена сильнее.
+            </p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Значение для варианта 16</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Номер схемы</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td>Интенсивность распределённой нагрузки</td>
+                        <td>q = 3,5 Н/м</td>
+                    </tr>
+                    <tr>
+                        <td>Сосредоточенная сила</td>
+                        <td>F = 10 Н</td>
+                    </tr>
+                    <tr>
+                        <td>Момент пары сил</td>
+                        <td>M = 45 Н·м</td>
+                    </tr>
+                    <tr>
+                        <td>Угол приложения силы</td>
+                        <td>α = 45°</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>
+                По схеме 6: сила <strong>F</strong> приложена в точке A, опора B — шарнирно-неподвижная,
+                опора D — шарнирно-подвижная. Расстояния: AB = 3 м, BC = 3 м, CD = 3 м.
+                Распределённая нагрузка действует на участке CD длиной 3 м. Момент M расположен в точке C
+                и по рисунку направлен против часовой стрелки.
+            </p>
+        </section>
+
+        <section>
+            <h2>2. Расчётная схема</h2>
+            <svg class="scheme" viewBox="0 0 820 360" role="img" aria-label="Расчётная схема балки для варианта 16">
+                <defs>
+                    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#1f2933"></path>
+                    </marker>
+                    <marker id="blueArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#0b7285"></path>
+                    </marker>
+                    <marker id="redArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+                        <path d="M0,0 L0,6 L9,3 z" fill="#c92a2a"></path>
+                    </marker>
+                </defs>
+
+                <line x1="80" y1="180" x2="740" y2="180" stroke="#1f2933" stroke-width="5"></line>
+                <text x="70" y="164" font-size="20">A</text>
+                <text x="292" y="164" font-size="20">B</text>
+                <text x="512" y="164" font-size="20">C</text>
+                <text x="730" y="164" font-size="20">D</text>
+
+                <line x1="40" y1="80" x2="80" y2="180" stroke="#c92a2a" stroke-width="4" marker-end="url(#redArrow)"></line>
+                <text x="62" y="76" font-size="20" fill="#c92a2a">F</text>
+                <text x="92" y="118" font-size="16" fill="#c92a2a">α = 45°</text>
+
+                <path d="M 455 125 A 58 58 0 1 0 535 125" fill="none" stroke="#7c3aed" stroke-width="4" marker-end="url(#arrow)"></path>
+                <text x="482" y="80" font-size="20" fill="#7c3aed">M</text>
+
+                <line x1="520" y1="95" x2="740" y2="95" stroke="#1f2933" stroke-width="2"></line>
+                <text x="622" y="78" font-size="20">q</text>
+                <g stroke="#1f2933" stroke-width="2" marker-end="url(#arrow)">
+                    <line x1="535" y1="95" x2="535" y2="165"></line>
+                    <line x1="565" y1="95" x2="565" y2="165"></line>
+                    <line x1="595" y1="95" x2="595" y2="165"></line>
+                    <line x1="625" y1="95" x2="625" y2="165"></line>
+                    <line x1="655" y1="95" x2="655" y2="165"></line>
+                    <line x1="685" y1="95" x2="685" y2="165"></line>
+                    <line x1="715" y1="95" x2="715" y2="165"></line>
+                </g>
+
+                <polygon points="300,180 260,255 340,255" fill="#f59f00" stroke="#1f2933" stroke-width="3"></polygon>
+                <line x1="240" y1="255" x2="360" y2="255" stroke="#1f2933" stroke-width="3"></line>
+                <polygon points="740,180 705,245 775,245" fill="#f59f00" stroke="#1f2933" stroke-width="3"></polygon>
+                <circle cx="720" cy="260" r="8" fill="#fff" stroke="#1f2933" stroke-width="3"></circle>
+                <circle cx="760" cy="260" r="8" fill="#fff" stroke="#1f2933" stroke-width="3"></circle>
+                <line x1="690" y1="270" x2="790" y2="270" stroke="#1f2933" stroke-width="3"></line>
+
+                <line x1="300" y1="180" x2="300" y2="95" stroke="#0b7285" stroke-width="4" marker-end="url(#blueArrow)"></line>
+                <text x="308" y="105" font-size="18" fill="#0b7285">B<tspan baseline-shift="sub">y</tspan></text>
+                <line x1="300" y1="180" x2="220" y2="180" stroke="#0b7285" stroke-width="4" marker-end="url(#blueArrow)"></line>
+                <text x="230" y="166" font-size="18" fill="#0b7285">B<tspan baseline-shift="sub">x</tspan></text>
+                <line x1="740" y1="180" x2="740" y2="95" stroke="#0b7285" stroke-width="4" marker-end="url(#blueArrow)"></line>
+                <text x="748" y="105" font-size="18" fill="#0b7285">R<tspan baseline-shift="sub">D</tspan></text>
+
+                <line x1="80" y1="310" x2="300" y2="310" stroke="#52606d" stroke-width="2"></line>
+                <line x1="300" y1="310" x2="520" y2="310" stroke="#52606d" stroke-width="2"></line>
+                <line x1="520" y1="310" x2="740" y2="310" stroke="#52606d" stroke-width="2"></line>
+                <text x="168" y="335" font-size="18">3 м</text>
+                <text x="388" y="335" font-size="18">3 м</text>
+                <text x="608" y="335" font-size="18">3 м</text>
+            </svg>
+        </section>
+
+        <section>
+            <h2>3. Преобразование заданных сил</h2>
+            <p>Силу F раскладываем на горизонтальную и вертикальную составляющие:</p>
+            <div class="formula">
+                F<sub>x</sub> = F cos α = 10 · cos45° = 7,071 Н;<br>
+                F<sub>y</sub> = F sin α = 10 · sin45° = 7,071 Н.
+            </div>
+            <p>Равномерно распределённую нагрузку заменяем равнодействующей Q:</p>
+            <div class="formula">
+                Q = q · l = 3,5 · 3 = 10,5 Н.
+            </div>
+            <p>
+                Сила Q приложена в середине участка CD, то есть на расстоянии 1,5 м от C и 1,5 м от D.
+                От опоры B до линии действия Q: 3 + 1,5 = 4,5 м.
+            </p>
+        </section>
+
+        <section>
+            <h2>4. Уравнения равновесия</h2>
+            <p>
+                Ось x направлена вправо вдоль балки, ось y — вверх. Положительное направление моментов —
+                против часовой стрелки. Неизвестные реакции: B<sub>x</sub>, B<sub>y</sub>, R<sub>D</sub>.
+            </p>
+
+            <h3>4.1. Горизонтальные силы</h3>
+            <div class="formula">
+                ΣF<sub>x</sub> = 0: B<sub>x</sub> + F<sub>x</sub> = 0;<br>
+                B<sub>x</sub> = -F<sub>x</sub> = -7,071 Н.
+            </div>
+            <p class="muted">
+                Знак «минус» означает, что действительное направление горизонтальной реакции B<sub>x</sub>
+                противоположно выбранному положительному направлению оси x.
+            </p>
+
+            <h3>4.2. Моменты относительно точки B</h3>
+            <div class="formula">
+                ΣM<sub>B</sub> = 0:<br>
+                F<sub>y</sub> · 3 - Q · 4,5 + R<sub>D</sub> · 6 + M = 0;<br><br>
+                R<sub>D</sub> = (Q · 4,5 - F<sub>y</sub> · 3 - M) / 6;<br>
+                R<sub>D</sub> = (10,5 · 4,5 - 7,071 · 3 - 45) / 6 = -3,160 Н.
+            </div>
+            <p class="muted">
+                Отрицательное значение показывает, что реакция опоры D направлена вниз относительно
+                первоначально принятого направления вверх.
+            </p>
+
+            <h3>4.3. Вертикальные силы</h3>
+            <div class="formula">
+                ΣF<sub>y</sub> = 0: B<sub>y</sub> + R<sub>D</sub> - F<sub>y</sub> - Q = 0;<br>
+                B<sub>y</sub> = F<sub>y</sub> + Q - R<sub>D</sub>;<br>
+                B<sub>y</sub> = 7,071 + 10,5 - (-3,160) = 20,731 Н.
+            </div>
+        </section>
+
+        <section>
+            <h2>5. Проверка</h2>
+            <p>Проверим найденные реакции уравнением моментов относительно точки D:</p>
+            <div class="formula">
+                ΣM<sub>D</sub> = 0:<br>
+                -B<sub>y</sub> · 6 + F<sub>y</sub> · 9 + Q · 1,5 + M = 0;<br>
+                -20,731 · 6 + 7,071 · 9 + 10,5 · 1,5 + 45 = -0,001 ≈ 0.
+            </div>
+            <p class="answer">Проверка выполняется, реакции опор определены верно.</p>
+        </section>
+
+        <section>
+            <h2>6. Полные реакции опор и вывод</h2>
+            <p>Полная реакция шарнирно-неподвижной опоры B:</p>
+            <div class="formula">
+                R<sub>B</sub> = √(B<sub>x</sub><sup>2</sup> + B<sub>y</sub><sup>2</sup>) =
+                √((-7,071)<sup>2</sup> + 20,731<sup>2</sup>) = 21,904 Н.
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Реакция</th>
+                        <th>Значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>B<sub>x</sub></td>
+                        <td>-7,071 Н</td>
+                    </tr>
+                    <tr>
+                        <td>B<sub>y</sub></td>
+                        <td>20,731 Н</td>
+                    </tr>
+                    <tr>
+                        <td>R<sub>B</sub></td>
+                        <td>21,904 Н</td>
+                    </tr>
+                    <tr>
+                        <td>R<sub>D</sub></td>
+                        <td>-3,160 Н</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="note">
+                Наиболее нагруженной является опора <strong>B</strong>, так как её полная реакция
+                R<sub>B</sub> = 21,904 Н больше по модулю реакции опоры D: |R<sub>D</sub>| = 3,160 Н.
+            </p>
+        </section>
+
+        <section>
+            <h2>7. Ответы на контрольные вопросы</h2>
+            <ol>
+                <li>
+                    Для плоской системы параллельных сил можно составить два независимых уравнения
+                    равновесия: сумму проекций сил на направление действия сил и сумму моментов.
+                </li>
+                <li>
+                    В шарнирно-подвижной опоре возникает одна реакция, перпендикулярная опорной
+                    поверхности. В шарнирно-неподвижной — две составляющие реакции: R<sub>x</sub> и
+                    R<sub>y</sub>. В жёсткой заделке возникают R<sub>x</sub>, R<sub>y</sub> и реактивный
+                    момент M<sub>R</sub>.
+                </li>
+                <li>
+                    Центр моментов целесообразно выбирать в точке, где приложена неизвестная реакция:
+                    тогда момент этой реакции равен нулю, и уравнение становится проще.
+                </li>
+                <li>
+                    Статически неопределимой называется система, в которой число неизвестных реакций
+                    больше числа независимых уравнений равновесия.
+                </li>
+            </ol>
+        </section>
     </main>
-    <script src="script.js"></script>
 </body>
 </html>
